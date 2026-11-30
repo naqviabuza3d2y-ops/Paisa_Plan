@@ -60,8 +60,3 @@ round_mask((20, 17, 326, 685), 45, 0)
 body.putalpha(mask.resize(body.size, Image.Resampling.LANCZOS))
 body.save(assets / "phone-frame.png")
 video.release()
-
-
-
-
-

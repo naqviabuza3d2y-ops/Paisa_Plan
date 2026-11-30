@@ -27,6 +27,3 @@ for name, filename in names.items():
                             min(art.width, right + pad), min(art.height, bottom + pad)))
         art.thumbnail((480, 480), Image.Resampling.LANCZOS)
         art.save(output / f'{name}.webp', 'WEBP', lossless=name in identity_art, quality=90, method=6)
-
-
-

@@ -42,6 +42,3 @@ for index, (label, filename, asset, screenshot) in enumerate(checks):
     canvas.paste(screen, (x + 156, y + 42))
 canvas.save(screens / "onboarding-originals-comparison.png")
 print("Verified the visible pixels in all five display assets and saved the side-by-side comparison.")
-
-
-

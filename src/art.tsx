@@ -73,16 +73,3 @@ export function Wave({ live }: { live: boolean }) {
       <i key={index} style={{ '--height': height + 'px', '--index': index } as CSSProperties} />)}
   </span>
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
