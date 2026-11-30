@@ -1,0 +1,144 @@
+.phone[data-view="lock"] {
+  --lock-wallpaper: url('./reference/lock-wallpaper.webp');
+  --home-wallpaper: url('./reference/home-wallpaper.webp');
+}
+.phone[data-view="lock"] .device-body {
+  background-color: #0a1b13;
+  background-image: linear-gradient(180deg,#07140db8 0%,#0a1a1230 55%,#050e0ad1 100%), var(--lock-wallpaper, radial-gradient(ellipse at 65% 62%,#387755,#102f22 40%,#071811 70%));
+  background-size: cover; background-position: center;
+}
+.phone[data-view="lock"] .device-body:has(.launcher-screen) {
+  background-color: #0a1920;
+  background-image: linear-gradient(180deg,#07121cc0 0%,#08121c42 62%,#091b22b0 100%), var(--home-wallpaper, radial-gradient(ellipse at 56% 75%,#36676a,#132c38 48%,#071722 83%));
+}
+.phone[data-view="lock"] .device-status { height: 0; flex-basis: 0; }
+.phone[data-view="lock"] .phone-scroll:not(.intro-scroll) .scene { height: 100%; }
+.system-screen {
+  display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--phone-gutter) 9px;
+  color: #f6fff8; font-size: calc(12px * var(--type-scale)); gap: 12px;
+  animation: system-reveal 230ms ease-out both;
+}
+@keyframes system-reveal { from { opacity: .45; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.mock-status { display: flex; align-items: center; justify-content: space-between; padding-inline: 8px; height: 43px; flex: 0 0 43px; font-weight: 720; }
+.mock-status-icons { display: flex; align-items: center; gap: 4px; }
+.lock-clock { text-align: center; display: grid; justify-items: center; padding: 2px 0 0; gap: 4px; color: #e0ffeb; text-shadow: 0 2px 10px #001a11; }
+.lock-clock p { font-size: calc(16px * var(--type-scale)); font-weight: 700; }
+.lock-clock time { font-size: calc(76px * var(--type-scale)); font-weight: 740; line-height: .98; letter-spacing: -.079em; padding-inline-end: .08em; }
+.lock-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(100%, 255px); margin-inline: auto; color: #e0ffeb; }
+.lock-widgets > :is(div,button) { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 5px; }
+.lock-widgets small { grid-column: 1/-1; font-size: .9em; }
+.lock-battery { grid-column: 1/-1; height: 4px; margin-top: 1px; border-radius: 5px; background: linear-gradient(90deg,#a4f7c9 74%,#35584a 74%); }
+.lock-bottom { margin-top: auto; padding-top: 5px; display: grid; gap: 7px; }
+/* Layer a narrow rim highlight over material that picks up the wallpaper. */
+.lock-notification, .lock-actions > span, .launcher-dock, .launcher-lock, .launcher-paisa-widget, .lock-other-alerts summary {
+  --system-glass-fill: linear-gradient(155deg,#b0d8c84d,#437a6424 46%,#4b9b8342), #14382dcc;
+  background: var(--system-glass-fill);
+  color: #f4fff9;
+  border: 1px solid #e1fff062;
+  box-shadow: 0 8px 17px #0a241c55, inset 0 1px 1px #f5fff861, inset 0 -1px 2px #76c6ae4d;
+  -webkit-backdrop-filter: blur(13px) saturate(1.42);
+  backdrop-filter: blur(13px) saturate(1.42);
+}
+.lock-notification { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 9px; width: 100%; min-height: 58px; border-radius: 19px; text-align: left; }
+button.lock-notification:hover { --system-glass-fill: linear-gradient(155deg,#c1e3d45e,#699c8a45), #1b4435dc; }
+.lock-notification > small { align-self: start; color: #d1eadd; }
+.lock-app-icon { display: grid; place-items: center; border-radius: 9px; min-height: 32px; background: #d4f6df; }
+.lock-message { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.lock-message small { color: #cef2e1; font-weight: 700; }
+.lock-message > span { color: #ddf3e8; font-size: .9em; }
+.lock-actions { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding-top: 5px; }
+.lock-actions > span { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; }
+.unlock-control { min-height: 42px; padding: 5px 23px; border: 1px solid #c3ecd0; border-radius: 18px; background: #e1f9e8; color: #19422a; font-weight: 750; }
+.unlock-control:hover { background: #c5f5d4; }
+.launcher-widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.launcher-widgets article { display: grid; align-content: center; gap: 4px; padding: 12px; min-height: 111px; border: 1px solid #d1efdc59; border-radius: 20px; box-shadow: 0 5px 15px #0713216e, inset 0 1px 1px #deeaf52e; }
+.calendar-widget {
+  background: linear-gradient(151deg,#a6b8a134,#50695a1f), #243b30ba;
+  -webkit-backdrop-filter: blur(13px) saturate(1.25);
+  backdrop-filter: blur(13px) saturate(1.25);
+}
+.calendar-widget small { color: #ffadb4; text-transform: uppercase; font-weight: 750; }
+.weather-widget {
+  background: linear-gradient(155deg,#9fcef046,#4f79a025), #21394ebb;
+  -webkit-backdrop-filter: blur(13px) saturate(1.33);
+  backdrop-filter: blur(13px) saturate(1.33);
+}
+.weather-widget small { color: #e3efff; font-weight: 750; }
+.launcher-widgets strong { font-size: 2.4em; font-weight: 560; line-height: .98; letter-spacing: -.06em; }
+.widget-caption { display: flex; align-items: center; gap: 4px; color: #d8e5e3; }
+.launcher-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 4px; padding-block: 2px; }
+.launcher-app { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; text-align: center; overflow-wrap: anywhere; font-size: calc(10.5px * var(--type-scale)); text-shadow: 0 2px 4px #041013; }
+button.launcher-app { min-height: 54px; border: 0; background: transparent; padding: 0; border-radius: 12px; }
+.launcher-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff53; border-radius: 13px; box-shadow: 0 5px 12px #07191377, inset 0 1px 1px #ffffff35; position: relative; }
+.launcher-paisa { background: linear-gradient(150deg,#e0fee0,#83c5a0); }
+.launcher-paisa b { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; line-height: 17px; padding-inline: 3px; border-radius: 9px; background: #b52b44; color: white; font-size: inherit; }
+.app-art { background: linear-gradient(150deg,#303536,#14191e); }
+.app-video { background: linear-gradient(145deg,#7dd769,#17713d); }
+.app-mail { background: linear-gradient(145deg,#588ee3,#254980); }
+.app-maps { background: linear-gradient(132deg,#74aa7b 34%,#d2e5b4 35% 43%,#3b8ba7 44% 56%,#4d835c 57%); }
+.app-maps svg { filter: drop-shadow(0 1px 2px #1b4446); }
+.app-settings { color: #e1e6e6; background: radial-gradient(circle,#475055,#121e22); }
+.app-camera svg { box-sizing: content-box; width: 23px; height: 23px; padding: 4px; border: 1px solid #9eabc5; border-radius: 50%; color: #aecbff; background: radial-gradient(circle at 36% 31%,#829cf5,#2d405e 45%,#080e1d 72%); }
+.app-calendar { align-content: center; gap: 1px; }
+.app-calendar small { color: #ffadb4; font-size: .9em; }
+.app-calendar b { font-size: 1.8em; line-height: .93; }
+.clock-face { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 2px dotted #b5c8ca; background: #0e1417; }
+.clock-face > i { position: absolute; left: calc(50% - 1px); bottom: 50%; width: 2px; height: 8px; background: #fff; transform-origin: bottom; transform: rotate(-63deg); border-radius: 3px; }
+.clock-face > i:nth-child(2) { height: 10px; transform: rotate(35deg); }
+.clock-face > i:nth-child(3) { height: 11px; width: 1px; transform: rotate(121deg); background: #ecb85f; }
+.photo-flower { width: 32px; height: 32px; position: relative; }
+.photo-flower > i { position: absolute; top: 0; left: 11px; width: 10px; height: 16px; border-radius: 60%; opacity: .93; transform-origin: center bottom; }
+.launcher-bottom { margin-top: auto; display: grid; justify-items: center; gap: 7px; }
+.launcher-lock { display: flex; align-items: center; gap: 4px; border-radius: 14px; min-height: 31px; padding: 2px 10px; font-weight: 650; }
+.launcher-dock { min-height: 57px; width: min(100%,310px); padding: 5px 8px; border-radius: 20px; display: flex; justify-content: center; align-items: center; gap: 14px; --system-glass-fill: linear-gradient(148deg,#d7f9ff58,#689bba2f 63%,#6abca64b), #173c4b7d; }
+.app-phone, .app-message { background: #153e34ca; color: #a8f3c1; }
+.launcher-indicator { height: 4px; width: 35%; min-width: 60px; margin: 0 auto; flex: 0 0 4px; border-radius: 4px; background: #fafffae6; }
+.system-screen :focus-visible { outline-color: #dbffec; }
+
+
+
+.lock-paisa-widget {
+  min-width: 0; padding: 0; border: 0; border-radius: 5px; background: transparent; color: inherit;
+  text-align: left; align-content: start;
+}
+.lock-paisa-widget:hover strong { text-decoration: underline; }
+.lock-app-icon[data-app="Messages"] { color: #f5fff7; background: linear-gradient(145deg,#3b9c62,#1d6845); }
+.lock-app-icon[data-app="Calendar"] { color: #842640; background: linear-gradient(145deg,#fff4ee,#f6c4cf); }
+.launcher-paisa-widget {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 7px 9px;
+  width: 100%; min-height: 68px; border-radius: 17px; padding: 8px 10px; text-align: left;
+}
+.launcher-paisa-widget {
+  --system-glass-fill: linear-gradient(144deg,#c0f4d681,#74b39945), #285b47d1;
+}
+.launcher-paisa-widget:hover { --system-glass-fill: linear-gradient(144deg,#d4f8e493,#8acdb165), #285b47f2; }
+.widget-wallet { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #f0fff3c4; }
+.widget-budget { display: flex; flex-wrap: wrap; gap: 2px 7px; align-items: baseline; line-height: 1.13; }
+.widget-budget small { font-weight: 750; }
+.widget-budget strong { font-size: 1.35em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.widget-budget > span { flex-basis: 100%; }
+.widget-budget-track { grid-column: 1/-1; display: block; height: 3px; overflow: hidden; border-radius: 4px; background: #092d2278; }
+.widget-budget-track i { display: block; height: 100%; border-radius: inherit; background: #c6ffe1; }
+.launcher-paisa-widget:focus-visible, .lock-notification:focus-visible { outline-color: #d5ffe7; outline-offset: -4px; }
+
+
+.paisa-notification-stack, .lock-sample-stack { display: grid; justify-items: center; gap: 5px; }
+.paisa-notification-stack > :nth-child(2) { width: calc(100% - 7px); }
+.paisa-notification-stack > :nth-child(3) { width: calc(100% - 14px); }
+.lock-other-alerts { justify-self: stretch; text-align: center; }
+.lock-other-alerts summary {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+  min-height: 28px; padding: 2px 8px; border-radius: 12px; font-size: .92em;
+}
+.lock-other-alerts summary::-webkit-details-marker { display: none; }
+.lock-other-alerts summary span { font-weight: 750; }
+.lock-other-alerts[open] summary { margin-bottom: 6px; }
+.lock-sample-stack { text-align: start; }
+@media (prefers-reduced-transparency: reduce) {
+  .lock-notification, .lock-actions > span, .launcher-dock, .launcher-lock, .launcher-paisa-widget, .lock-other-alerts summary, .launcher-widgets article {
+    background: #234839; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+.phone[data-contrast="high"] :is(.lock-notification, .lock-actions > span, .launcher-dock, .launcher-lock, .launcher-paisa-widget, .lock-other-alerts summary, .launcher-widgets article) {
+  background: #17392b; border-color: #bce7cd; -webkit-backdrop-filter: none; backdrop-filter: none;
+}

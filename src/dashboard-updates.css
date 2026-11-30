@@ -1,0 +1,18 @@
+.home-quick-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.home-quick-actions > .btn { min-height: 44px; padding-inline: 7px; }
+.home-quick-actions > .btn:not(:last-child) {
+  flex: 1 1 min(100%, max(45%, 8.3em));
+  white-space: nowrap;
+}
+.home-quick-actions > :last-child { flex: 0 0 100%; border-color: #80af90; background: var(--surface); }
+.report-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.report-filters .choice-list { max-height: 190px; }
+.intro-main { gap: 14px; padding-bottom: 12px; }
+.intro-copy { display: grid; justify-items: center; gap: 9px; text-align: center; }
+.intro-copy h1 { font-size: calc(24px * var(--type-scale)); line-height: 1.1; letter-spacing: -.035em; }
+.intro-copy p { max-width: 28ch; color: #cadccf; font-size: calc(12px * var(--type-scale)); line-height: 1.45; }
+.onboarding-screen .step-dots { display: grid; position: relative; grid-template-columns: repeat(4, 28px); justify-self: center; }
+.onboarding-screen .step-dots button, .onboarding-screen .step-dots button[aria-current="step"] { width: 28px; z-index: 1; }
+.onboarding-screen .step-dots button[aria-current="step"]::after { width: 6px; background: transparent; }
+.step-dot-indicator { position: absolute; left: 4px; top: calc(50% - 3px); width: 20px; height: 6px; border-radius: 10px; background: var(--green-bright); transform: translateX(calc(var(--onboarding-step) * 28px)); transition: transform 300ms cubic-bezier(.18,.8,.22,1); }
+.phone[data-large="true"] .intro-artwork { height: clamp(105px, 27cqh, 161px); }
