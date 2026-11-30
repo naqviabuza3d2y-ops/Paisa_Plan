@@ -1,0 +1,148 @@
+.intro-phone .device-body { background: linear-gradient(165deg, #121a16, #101112 85%); }
+
+.onboarding-screen {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 10px var(--phone-gutter) 19px;
+}
+.intro-brand {
+  display: flex; justify-content: center; align-items: center; gap: 7px;
+  min-height: 37px; color: #fbfffa; font-size: calc(15px * var(--type-scale, 1)); letter-spacing: -.025em;
+}
+.intro-brand .brand-mark img {
+  filter: drop-shadow(0 0 1px #c4ffd7c2) drop-shadow(0 0 5px #6df29789);
+}
+.intro-brand b { text-shadow: 0 0 7px #a9f8bc44; }
+.intro-main {
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center;
+  gap: 24px; min-height: 0; padding: 0 0 34px;
+  --slide: 12px;
+  animation: onboarding-slide-in 280ms cubic-bezier(.2,.83,.25,1) both;
+}
+.intro-main[data-step-direction="back"] { --slide: -12px; }
+.intro-artwork {
+  display: grid; place-items: center; width: min(67%, 207px); height: clamp(130px, 34cqh, 193px);
+}
+.onboarding-art {
+  width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain;
+  animation: onboarding-art-in 610ms cubic-bezier(.17,.75,.26,1) both;
+  transform-origin: center 61%; --art-in: translateY(11px) scale(.87);
+  --art-settle: translateY(-2px) scale(1.015);
+}
+.intro-artwork[data-art="receipt"] { width: min(59%, 185px); }
+.intro-artwork[data-art="receipt"] .onboarding-art { --art-in: translateY(13px) rotate(-7deg) scale(.91); }
+.intro-artwork[data-art="growth"] .onboarding-art { --art-in: translateY(19px) scale(.92,.76); }
+.intro-artwork[data-art="target"] .onboarding-art { --art-in: translateX(-14px) rotate(-9deg) scale(.91); --art-settle: rotate(2deg); }
+.intro-artwork[data-art="voice"] .onboarding-art { --art-in: translateY(10px) scale(.86); --art-settle: translateY(-1px) scale(1.02); }
+.intro-main > h1 {
+  max-width: 100%; text-align: center; color: #f5faf5;
+  font-size: calc(24px * var(--type-scale)); line-height: 1.1;
+  letter-spacing: -.037em; font-weight: 770;
+}
+.intro-bottom {
+  display: grid; justify-items: stretch; gap: 2px;
+  width: min(100%, 390px); margin-inline: auto;
+}
+.intro-bottom .text-link { color: #e2eee4; justify-self: center; }
+
+.wallet-splash { display: grid; place-items: center; overflow: hidden; }
+.wallet-splash-center {
+  width: min(80%, 230px); display: grid; justify-items: center;
+  gap: 19px; margin-top: -53px;
+}
+.wallet-visual { position: relative; width: min(86%, 149px); height: 149px; }
+.wallet-motion {
+  position: absolute; inset: 0;
+  animation: wallet-logo-in 2.41s cubic-bezier(.2,.76,.28,1) both;
+}
+.wallet-motion > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.wallet-intro-logo {
+  z-index: 1;
+  filter: drop-shadow(0 0 1.5px #9adea88c) drop-shadow(0 0 4px #52dc794a);
+}
+.wallet-pocket-front {
+  z-index: 3;
+  clip-path: polygon(0 48%, 6% 44%, 12% 44%, 24% 41%, 42% 37%, 62% 32%, 79% 28%, 89% 27%, 96% 31%, 100% 35%, 100% 100%, 0 100%);
+  animation: wallet-pocket-occlude 2.41s linear both;
+}
+.wallet-edge-sweep {
+  position: absolute; z-index: 0; inset: -11px;
+  mask-image: linear-gradient(116deg, transparent 40%, #000 48%, #000 52%, transparent 60%);
+  mask-size: 270% 100%; mask-repeat: no-repeat;
+  animation: wallet-edge-trace 2.41s ease-in-out both;
+}
+.wallet-edge-sweep img {
+  width: calc(100% - 22px); height: calc(100% - 22px);
+  position: absolute; inset: 11px; object-fit: contain;
+  filter: drop-shadow(1px 0 1.4px #a1ffba) drop-shadow(-1px 0 1.4px #78ffa2)
+    drop-shadow(0 2px 4px #2dff769c) drop-shadow(0 -2px 6px #44ef8398);
+}
+.wallet-splash h1 {
+  text-align: center; font-size: calc(32px * var(--type-scale, 1)); line-height: 1.02;
+  letter-spacing: -.055em; font-weight: 780; color: #f4faf4;
+  animation: brand-name-in 540ms 190ms ease-out both;
+}
+.wallet-splash > .text-link { position: absolute; bottom: 24px; color: #e1eee5; }
+.wallet-note {
+  position: absolute; z-index: 2; top: 28%; left: 36%;
+  width: 61px; height: 32px; border-radius: 5px; opacity: 0;
+  border: 1px solid #e1ffc3;
+  background: linear-gradient(145deg, #cef18e 2%, #97db6c 43%, #55ab63);
+  box-shadow: 0 2px 5px #0a271f90, inset 0 0 0 1px #ffffff5e;
+  animation: wallet-note-deposit 2.41s cubic-bezier(.22,.78,.24,1) both;
+}
+.wallet-note::before {
+  content: ""; position: absolute; inset: 3px;
+  border: 1px solid #407b56; border-radius: 3px;
+  background:
+    radial-gradient(ellipse at center, #c8f095 0 13%, #4d965f 14% 16%, transparent 17%),
+    linear-gradient(#4a805f, #4a805f) 5px center / 7px 1px no-repeat,
+    linear-gradient(#4a805f, #4a805f) calc(100% - 5px) center / 7px 1px no-repeat;
+}
+.wallet-note::after {
+  content: ""; position: absolute; inset: 7px;
+  background:
+    linear-gradient(#4d855b, #4d855b) left top / 4px 1px no-repeat,
+    linear-gradient(#4d855b, #4d855b) right bottom / 4px 1px no-repeat;
+}
+@keyframes onboarding-slide-in {
+  from { opacity: .3; transform: translateX(var(--slide)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes onboarding-art-in {
+  from { opacity: 0; transform: var(--art-in); }
+  72% { opacity: 1; transform: var(--art-settle); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes brand-name-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wallet-logo-in {
+  0% { opacity: 0; transform: translate(-10px, 17px) rotate(-7deg) scale(.84); }
+  28%, 57% { opacity: 1; transform: none; }
+  69% { opacity: 1; transform: translateY(2px) scale(1.018, .975); }
+  85% { opacity: 1; transform: translateY(-1px) scale(1.009); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes wallet-note-deposit {
+  0%, 27% { opacity: 0; transform: translate(-25px, -72px) rotate(-21deg); }
+  36% { opacity: 1; transform: translate(-23px, -61px) rotate(-22deg); }
+  52% { opacity: 1; transform: translate(-13px, -21px) rotate(-20deg); }
+  61% { opacity: 1; transform: translate(-8px, 6px) rotate(-17deg); }
+  71%, 100% { opacity: 0; transform: translate(-4px, 31px) rotate(-15deg); }
+}
+@keyframes wallet-pocket-occlude {
+  0%, 26%, 73%, 100% { visibility: hidden; }
+  27%, 72% { visibility: visible; }
+}
+@keyframes wallet-edge-trace {
+  0%, 25% { opacity: 0; mask-position: 100% center; }
+  38% { opacity: .7; mask-position: 86% center; }
+  60% { opacity: .98; mask-position: 54% center; }
+  82% { opacity: .88; mask-position: 28% center; }
+  100% { opacity: 0; mask-position: 0% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wallet-note, .wallet-pocket-front, .wallet-edge-sweep { display: none; }
+}
+[data-motion="reduced"] :is(.wallet-note, .wallet-pocket-front, .wallet-edge-sweep) { display: none; }
